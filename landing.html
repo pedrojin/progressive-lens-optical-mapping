@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOC OptiMatch — 데이터로 증명하는 차세대 누진렌즈 광학 컨설팅 플랫폼</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#070D1F',
+              900: '#0B132B',
+              800: '#1C2541',
+              700: '#273459',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      word-break: keep-all;
+    }
+    .optical-grid-bg {
+      background-image:
+        radial-gradient(circle at 75% 25%, rgba(6, 182, 212, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .heatmap-glow {
+      box-shadow: 0 20px 50px -12px rgba(6, 182, 212, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-cyan-500 selection:text-white">
+
+  <!-- 상단 고정 내비게이션 바 -->
+  <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- 브랜드 로고 -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-navy-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M5 12c2.5-3.5 4.5-3.5 7 0s4.5 3.5 7 0" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-white font-extrabold text-lg tracking-tight">KOC <span class="text-cyan-400">OptiMatch</span></span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">안경사 전문 솔루션</span>
+        </div>
+      </a>
+
+      <!-- 앵커 메뉴 -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#why-optimatch" class="hover:text-cyan-400 transition-colors">핵심 강점</a>
+        <a href="#consultation-guide" class="hover:text-cyan-400 transition-colors">고객 유형별 상담</a>
+        <a href="#features" class="hover:text-cyan-400 transition-colors">6대 핵심 기능</a>
+        <a href="#roi" class="hover:text-cyan-400 transition-colors">도입 효과</a>
+      </nav>
+
+      <!-- 바로가기 버튼 -->
+      <div class="flex items-center gap-2">
+        <a href="https://pedrojin.github.io/progressive-lens-optical-mapping/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-navy-950 font-bold text-sm shadow-md shadow-cyan-500/25 transition-all active:scale-95">
+          <span>지금 바로 실행</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 히어로 섹션 -->
+  <section class="bg-navy-900 optical-grid-bg text-white pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-800 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- 좌측 카피라이팅 -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            하트만-샤크 파면 수차 &amp; 전 영역 광학 매핑 기반 컨설팅
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.22] tracking-tight">
+            감에 의존하는 누진 상담은 끝났습니다.<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400">
+              데이터로 증명하는 누진렌즈 매칭
+            </span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            <strong class="text-white font-semibold">15개 제조사 57종 광학 데이터</strong>, 비점수차 왜곡 맵 1:1 비교, 주·야간 운전 시야각 분석, 실착 프레임 가상 피팅까지—고객의 가격 저항을 없애고 안경원의 전문성과 객단가를 동시에 높여보세요.
+          </p>
+
+          <!-- CTA 버튼 그룹 -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a href="https://pedrojin.github.io/progressive-lens-optical-mapping/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-navy-950 font-extrabold text-base shadow-xl shadow-cyan-500/25 transition-all hover:-translate-y-0.5">
+              <span>KOC OptiMatch 바로가기</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#consultation-guide"
+               class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-navy-800 hover:bg-navy-700 text-slate-200 font-semibold text-base border border-slate-700 transition-colors">
+              <span>실전 상담 시나리오 보기</span>
+            </a>
+          </div>
+
+          <!-- 직접 접속 URL 바 -->
+          <div class="pt-1 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold">바로가기 주소</span>
+            <a href="https://pedrojin.github.io/progressive-lens-optical-mapping/" target="_blank" rel="noopener noreferrer"
+               class="font-mono text-cyan-400 hover:underline break-all">
+              https://pedrojin.github.io/progressive-lens-optical-mapping/
+            </a>
+            <button type="button" onclick="copyPlatformUrl()"
+                    class="ml-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer">
+              링크 복사
+            </button>
+          </div>
+        </div>
+
+        <!-- 우측 인터랙티브 광학 맵 시뮬레이션 미리보기 -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-navy-800/90 border border-slate-700/80 p-5 sm:p-6 heatmap-glow backdrop-blur-sm">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-700/80">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Live Optical Simulation</p>
+                <h2 class="text-sm sm:text-base font-bold text-white">1:1 광학 성능 비교 프리뷰</h2>
+              </div>
+              <!-- 맵 전환 토글 -->
+              <div class="inline-flex rounded-xl bg-navy-950 p-1 border border-slate-700 text-xs">
+                <button type="button" id="btn-map-distortion" onclick="switchHeroMap('distortion')"
+                        class="px-2.5 py-1.5 rounded-lg font-bold bg-cyan-500 text-navy-950 transition-all cursor-pointer">
+                  비점수차 왜곡 맵
+                </button>
+                <button type="button" id="btn-map-power" onclick="switchHeroMap('power')"
+                        class="px-2.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+                  등가구면 도수 맵
+                </button>
+              </div>
+            </div>
+
+            <!-- 두 렌즈 비교 시각화 영역 -->
+            <div class="grid grid-cols-2 gap-3.5 my-5">
+              <!-- 일반 표준형 -->
+              <div class="rounded-2xl bg-navy-950/90 border border-slate-700/70 p-3 text-center">
+                <span class="inline-block text-[11px] font-semibold text-slate-400 mb-2">일반 표준형 설계</span>
+                <div class="relative w-32 h-32 sm:w-36 sm:h-36 mx-auto">
+                  <svg id="svg-lens-standard" viewBox="0 0 160 160" class="w-full h-full">
+                    <defs>
+                      <radialGradient id="stdDistortion" cx="50%" cy="48%" r="52%">
+                        <stop offset="0%" stop-color="#10B981" stop-opacity="0.9" />
+                        <stop offset="35%" stop-color="#FACC15" stop-opacity="0.85" />
+                        <stop offset="70%" stop-color="#F97316" stop-opacity="0.9" />
+                        <stop offset="100%" stop-color="#EF4444" stop-opacity="0.95" />
+                      </radialGradient>
+                      <linearGradient id="stdPower" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#38BDF8" />
+                        <stop offset="50%" stop-color="#34D399" />
+                        <stop offset="100%" stop-color="#F59E0B" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="80" cy="80" r="72" fill="url(#stdDistortion)" stroke="#475569" stroke-width="2" />
+                    <!-- 좁은 청정 시야 통로 표시 -->
+                    <path d="M52,22 Q68,80 58,138 L102,138 Q92,80 108,22 Z" fill="#ECFDF5" fill-opacity="0.32" />
+                    <line x1="20" y1="80" x2="140" y2="80" stroke="#ffffff" stroke-opacity="0.35" stroke-dasharray="3 3" />
+                    <line x1="80" y1="20" x2="80" y2="140" stroke="#ffffff" stroke-opacity="0.35" stroke-dasharray="3 3" />
+                    <circle cx="80" cy="64" r="3" fill="#ffffff" />
+                    <circle cx="80" cy="118" r="3" fill="#FDE047" />
+                  </svg>
+                </div>
+                <p id="label-std-metric" class="mt-2 text-xs font-semibold text-rose-400">주변부 왜곡 넓음 · 시야폭 좁음</p>
+              </div>
+
+              <!-- 개인맞춤형 -->
+              <div class="rounded-2xl bg-navy-950/90 border border-cyan-500/50 p-3 text-center relative">
+                <span class="inline-block text-[11px] font-bold text-cyan-300 mb-2">개인맞춤형 추천 설계</span>
+                <div class="relative w-32 h-32 sm:w-36 sm:h-36 mx-auto">
+                  <svg id="svg-lens-custom" viewBox="0 0 160 160" class="w-full h-full">
+                    <defs>
+                      <radialGradient id="cstDistortion" cx="50%" cy="48%" r="55%">
+                        <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.92" />
+                        <stop offset="58%" stop-color="#10B981" stop-opacity="0.88" />
+                        <stop offset="84%" stop-color="#FACC15" stop-opacity="0.82" />
+                        <stop offset="100%" stop-color="#F97316" stop-opacity="0.85" />
+                      </radialGradient>
+                      <linearGradient id="cstPower" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#0284C7" />
+                        <stop offset="48%" stop-color="#06B6D4" />
+                        <stop offset="100%" stop-color="#10B981" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="80" cy="80" r="72" fill="url(#cstDistortion)" stroke="#06B6D4" stroke-width="2" />
+                    <!-- 확장된 청정 시야 통로 표시 -->
+                    <path d="M32,22 Q54,80 42,138 L118,138 Q106,80 128,22 Z" fill="#FFFFFF" fill-opacity="0.38" />
+                    <line x1="20" y1="80" x2="140" y2="80" stroke="#ffffff" stroke-opacity="0.4" stroke-dasharray="3 3" />
+                    <line x1="80" y1="20" x2="80" y2="140" stroke="#ffffff" stroke-opacity="0.4" stroke-dasharray="3 3" />
+                    <circle cx="80" cy="64" r="3" fill="#ffffff" />
+                    <circle cx="80" cy="118" r="3" fill="#34D399" />
+                  </svg>
+                </div>
+                <p id="label-cst-metric" class="mt-2 text-xs font-bold text-emerald-400">청정 시야폭 +34% 확장</p>
+              </div>
+            </div>
+
+            <!-- 하단 핵심 수치 뱃지 -->
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-700/80 text-center">
+              <div class="rounded-xl bg-navy-950/70 p-2.5">
+                <div class="text-sm sm:text-base font-extrabold text-cyan-400">15개사 57종</div>
+                <div class="text-[11px] text-slate-400">통합 렌즈 DB</div>
+              </div>
+              <div class="rounded-xl bg-navy-950/70 p-2.5">
+                <div class="text-sm sm:text-base font-extrabold text-emerald-400">3.0 vs 5.8mm</div>
+                <div class="text-[11px] text-slate-400">주·야간 동공 분석</div>
+              </div>
+              <div class="rounded-xl bg-navy-950/70 p-2.5">
+                <div class="text-sm sm:text-base font-extrabold text-amber-300">A4 2P 리포트</div>
+                <div class="text-[11px] text-slate-400">원클릭 PDF 출력</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 섹션 1: 안경사에게 어필하는 3대 핵심 강점 -->
+  <section id="why-optimatch" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-cyan-600">Why KOC OptiMatch</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-navy-900">
+          안경원 상담의 설득력과 신뢰도를 바꾸는 3가지 이유
+        </h2>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base">
+          고객이 이해하기 어려운 누진렌즈의 광학 설계 차이를 직관적인 시각 데이터로 전환하여, 자연스러운 등급 상향과 재조제 클레임 예방을 실현합니다.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- 카드 1 -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 hover:border-cyan-400 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2">보이지 않는 광학 설계의 시각화</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            도수 분포 맵(Power Map)과 비점수차 왜곡 맵(Distortion Map)으로 표준형과 개인맞춤형의 청정 시야폭 차이를 한눈에 대조하여, 가격 저항 없이 고부가가치 렌즈를 설득할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- 카드 2 -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 hover:border-emerald-400 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2">15개사 57종 통합 DB &amp; 누진마크 판독</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            니덱·호야·에실로·자이즈·대명·케미·니콘·토카이·세이코·한미스위스·휴렌·디오 등 15개 제조사의 57종 렌즈 비교와 34mm 레이저 각인 45° 반사광 판독을 한 화면에서 해결합니다.
+          </p>
+        </div>
+
+        <!-- 카드 3 -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 hover:border-indigo-400 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2">SOLOS 연동 &amp; A4 2P PDF 리포트</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            SOLOS 계측 파일·Webhook·시리얼 연동을 통해 기존 렌즈 왜곡 데이터를 즉시 불러오고, 상담 후 광학 맵과 임상 판독 소견이 담긴 A4 2페이지 PDF 보고서를 고객에게 제공합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 섹션 2: 인터랙티브 고객 유형별 실전 상담 가이드 -->
+  <section id="consultation-guide" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Field Consultation Playbook</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-navy-900">
+          4대 핵심 고객 유형별 실전 상담 가이드
+        </h2>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base">
+          방문 고객의 유형을 선택해 현장에서 바로 활용할 수 있는 중점 확인 지표와 안경사 실전 응대 멘트를 확인하세요.
+        </p>
+      </div>
+
+      <!-- 유형 선택 탭 버튼 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6">
+        <button type="button" onclick="selectPersona(0)" id="tab-persona-0"
+                class="persona-tab p-3.5 sm:p-4 rounded-2xl text-left border-2 border-cyan-500 bg-navy-900 text-white shadow-md transition-all cursor-pointer">
+          <div class="text-xs font-bold text-cyan-400">TYPE 01</div>
+          <div class="text-sm sm:text-base font-extrabold mt-0.5">누진 처음 착용자</div>
+          <div class="text-[11px] text-slate-300 mt-1">어지럼증·울렁임 우려 고객</div>
+        </button>
+
+        <button type="button" onclick="selectPersona(1)" id="tab-persona-1"
+                class="persona-tab p-3.5 sm:p-4 rounded-2xl text-left border border-slate-200 bg-white text-slate-800 hover:border-cyan-400 transition-all cursor-pointer">
+          <div class="text-xs font-bold text-slate-400">TYPE 02</div>
+          <div class="text-sm sm:text-base font-extrabold mt-0.5">기존 부적응 재구매자</div>
+          <div class="text-[11px] text-slate-500 mt-1">과거 실패·불편 경험 보유</div>
+        </button>
+
+        <button type="button" onclick="selectPersona(2)" id="tab-persona-2"
+                class="persona-tab p-3.5 sm:p-4 rounded-2xl text-left border border-slate-200 bg-white text-slate-800 hover:border-cyan-400 transition-all cursor-pointer">
+          <div class="text-xs font-bold text-slate-400">TYPE 03</div>
+          <div class="text-sm sm:text-base font-extrabold mt-0.5">야간 운전자</div>
+          <div class="text-[11px] text-slate-500 mt-1">퇴근길·야외 운전 비중 높음</div>
+        </button>
+
+        <button type="button" onclick="selectPersona(3)" id="tab-persona-3"
+                class="persona-tab p-3.5 sm:p-4 rounded-2xl text-left border border-slate-200 bg-white text-slate-800 hover:border-cyan-400 transition-all cursor-pointer">
+          <div class="text-xs font-bold text-slate-400">TYPE 04</div>
+          <div class="text-sm sm:text-base font-extrabold mt-0.5">사무직·실내 집중형</div>
+          <div class="text-[11px] text-slate-500 mt-1">PC 모니터·서류 작업 다수</div>
+        </button>
+      </div>
+
+      <!-- 선택된 고객 유형 상세 카드 -->
+      <div id="persona-content" class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 text-cyan-700 text-xs font-bold">
+              중점 활용 메뉴: <span id="p-menu">맞춤 처방 진단 · 광학 맵 1:1 비교 분석실</span>
+            </div>
+            <h3 id="p-title" class="text-xl sm:text-2xl font-extrabold text-navy-900">
+              누진 처음 착용자 — 초기 적응 불안 해소
+            </h3>
+            <div class="space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">핵심 확인 수치 &amp; 시각화 지표</p>
+              <ul id="p-metrics" class="space-y-2 text-sm text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500 font-bold">✓</span>
+                  <span><strong>적응 용이성 점수</strong> 및 주변부 비점수차 붉은 영역 면적 비교</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500 font-bold">✓</span>
+                  <span>주 시선 경로(PD → PN) 도수 기울기(dP/dy) 완만도 확인</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500 font-bold">✓</span>
+                  <span>가상 피팅 시뮬레이션으로 프레임 세로폭(B 높이) 적합성 사전 검증</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl bg-navy-900 text-white p-5 sm:p-6 border border-slate-800 relative">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-cyan-400 tracking-wide">안경사 실전 응대 스크립트</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">현장 바로 활용</span>
+              </div>
+              <blockquote id="p-quote" class="text-sm sm:text-base text-slate-100 leading-relaxed">
+                "누진렌즈는 겉으로 보기엔 다 똑같아 보이지만, 렌즈 안쪽 설계에 따라 어지럼증 차이가 큽니다. 화면 오른쪽 개인맞춤형 설계를 보시면 주변부 왜곡을 나타내는 붉은 영역이 완만하게 퍼져 있어, 고개를 돌릴 때 느껴지는 울렁임이 적고 처음 쓰셔도 며칠 만에 편안하게 적응하실 수 있습니다."
+              </blockquote>
+              <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span id="p-tip">💡 상담 팁: 가상 피팅 화면에서 세로폭이 너무 좁은 테를 피하도록 함께 안내하세요.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 섹션 3: 6대 핵심 기능 요약 -->
+  <section id="features" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-600">All-in-One Optical Suite</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-navy-900">
+            검안부터 피팅, 사후 리포트까지 6대 핵심 기능
+          </h2>
+        </div>
+        <a href="https://pedrojin.github.io/progressive-lens-optical-mapping/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-600 hover:text-cyan-700">
+          <span>전체 기능 웹에서 직접 체험하기</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+          <span class="text-xs font-extrabold text-cyan-600">01. 맞춤 처방 진단 및 추천</span>
+          <h3 class="text-base font-bold text-navy-900 mt-1.5">1° 단위 축 입력 &amp; 시생활 맞춤 추천</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            우안·좌안 처방 도수, PD, 프레임 세로폭을 입력해 권장 누진대(10~15mm), 권장 굴절률(1.56~1.74), 광학 중심(OC) 보정 좌표를 실시간 산출합니다.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+          <span class="text-xs font-extrabold text-cyan-600">02. 광학 맵 1:1 비교 분석실</span>
+          <h3 class="text-base font-bold text-navy-900 mt-1.5">라이벌 브랜드 맞대결 &amp; 좌표 프로브</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            「자이즈 vs 에실로」, 「호야 vs 니덱」 등 프리셋과 동기화된 마우스 프로브로 지점별 도수(P), 비점수차(C), 제르니케 고위수차(RMS)를 비교합니다.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+          <span class="text-xs font-extrabold text-cyan-600">03. 가상 피팅 시뮬레이션</span>
+          <h3 class="text-base font-bold text-navy-900 mt-1.5">실착 테 사진 합성 &amp; 근용부 잘림 진단</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            고객이 고른 안경테 사진 위에 피팅 크로스(OH)를 드래그해 배치하고, 경사각·랩각 변화에 따른 수차와 근용부 잘림 여부를 조제 전에 검증합니다.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+          <span class="text-xs font-extrabold text-emerald-600">04. 기존 안경 측정 &amp; SOLOS 연동</span>
+          <h3 class="text-base font-bold text-navy-900 mt-1.5">24×24 왜곡 히트맵 &amp; 장비 데이터 수신</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            격자 스캔과 림 압박 스트레스 입력, SOLOS 파일(JSON·OMA/VCA·CSV)·Webhook·시리얼 연동을 통해 구형 안경 대비 신규 렌즈 개선치를 증명합니다.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+          <span class="text-xs font-extrabold text-emerald-600">05. 15개사 누진마크 검색·판독</span>
+          <h3 class="text-base font-bold text-navy-900 mt-1.5">34mm 실측 뷰어 &amp; 45° 반사광 시뮬레이션</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            각인 코드·심볼·굴절률 약어 검색만으로 15개 제조사의 숨은 각인을 판독하고, 실제 각인 위치를 시뮬레이션한 뒤 광학 맵 비교로 즉시 이동합니다.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+          <span class="text-xs font-extrabold text-emerald-600">06. 파면 계측 원리 &amp; PDF 리포트</span>
+          <h3 class="text-base font-bold text-navy-900 mt-1.5">제르니케 수차 시뮬레이터 &amp; A4 출력</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            1~4차 제르니케 계수 차트와 7개 시선 구역별 광학 수치표, 주·야간 운전 지표가 수록된 A4 2페이지 고객용 분석 리포트(PDF/TXT)를 생성합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 섹션 4: 도입 전 vs 도입 후 비교 (안경원 기대 효과) -->
+  <section id="roi" class="py-16 sm:py-20 bg-slate-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-cyan-600">Store Impact</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-navy-900">
+          KOC OptiMatch 도입 전후 안경원 변화
+        </h2>
+      </div>
+
+      <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <div class="grid grid-cols-12 bg-navy-900 text-white text-xs sm:text-sm font-bold py-4 px-5">
+          <div class="col-span-3">비교 항목</div>
+          <div class="col-span-4 text-slate-400">기존 상담 방식 (Before)</div>
+          <div class="col-span-5 text-cyan-400">KOC OptiMatch 도입 후 (After)</div>
+        </div>
+
+        <div class="divide-y divide-slate-200 text-xs sm:text-sm">
+          <div class="grid grid-cols-12 p-5 items-center gap-2">
+            <div class="col-span-3 font-bold text-navy-900">상담 설득력</div>
+            <div class="col-span-4 text-slate-500">카탈로그 그림과 구두 설명에 의존해 가격 저항 발생</div>
+            <div class="col-span-5 font-semibold text-slate-800">1:1 광학 맵 및 야간 시야각 그래프로 개인맞춤 가치 입증</div>
+          </div>
+
+          <div class="grid grid-cols-12 p-5 items-center gap-2 bg-slate-50/60">
+            <div class="col-span-3 font-bold text-navy-900">재조제·클레임 예방</div>
+            <div class="col-span-4 text-slate-500">출고 후 어지럼증·근용부 잘림 등 사후 부적응 리스크</div>
+            <div class="col-span-5 font-semibold text-slate-800">실착 테 위 가상 피팅·근용부 잘림 사전 진단으로 클레임 감소</div>
+          </div>
+
+          <div class="grid grid-cols-12 p-5 items-center gap-2">
+            <div class="col-span-3 font-bold text-navy-900">구형 안경 교체율</div>
+            <div class="col-span-4 text-slate-500">기존 렌즈의 노후·왜곡 상태를 고객이 체감하기 어려움</div>
+            <div class="col-span-5 font-semibold text-slate-800">기존 안경 왜곡 히트맵 스캔으로 신규 렌즈 개선치 대조</div>
+          </div>
+
+          <div class="grid grid-cols-12 p-5 items-center gap-2 bg-slate-50/60">
+            <div class="col-span-3 font-bold text-navy-900">매장 전문성</div>
+            <div class="col-span-4 text-slate-500">단순 구두 안내 후 종료되어 타 매장 대비 차별화 부족</div>
+            <div class="col-span-5 font-semibold text-slate-800">A4 2페이지 광학 분석 리포트 제공으로 전문 클리닉 신뢰 구축</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단 최종 전환 배너 -->
+  <section class="bg-navy-900 optical-grid-bg text-white py-16 sm:py-20 border-t border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+        설치 없이 웹 브라우저에서 즉시 실행 가능
+      </div>
+
+      <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+        데이터가 신뢰를 만들고, 신뢰가 매출을 바꿉니다.
+      </h2>
+      <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+        지금 바로 KOC OptiMatch에 접속해 15개 제조사 57종 누진렌즈의 광학 맵과 실전 상담 시뮬레이션을 직접 경험해 보세요.
+      </p>
+
+      <!-- 바로가기 URL 박스 & 실행 버튼 -->
+      <div class="max-w-xl mx-auto rounded-2xl bg-navy-950/90 border border-slate-700 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-left overflow-hidden w-full sm:w-auto">
+          <div class="text-[11px] font-semibold text-slate-400">KOC OptiMatch 공식 웹 앱 바로가기</div>
+          <a href="https://pedrojin.github.io/progressive-lens-optical-mapping/" target="_blank" rel="noopener noreferrer"
+             class="text-xs sm:text-sm font-mono text-cyan-400 hover:underline truncate block">
+            https://pedrojin.github.io/progressive-lens-optical-mapping/
+          </a>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+          <button type="button" onclick="copyPlatformUrl()"
+                  class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-600 transition-colors cursor-pointer">
+            URL 복사
+          </button>
+          <a href="https://pedrojin.github.io/progressive-lens-optical-mapping/" target="_blank" rel="noopener noreferrer"
+             class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-navy-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-cyan-500/20 transition-all">
+            <span>웹에서 열기</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="bg-navy-950 text-slate-500 py-8 border-t border-slate-900 text-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-semibold text-slate-400">
+        KOC OptiMatch — 전 영역 광학 매핑 &amp; 파면 수차 기반 누진렌즈 컨설팅 플랫폼
+      </div>
+      <div>
+        바로가기: <a href="https://pedrojin.github.io/progressive-lens-optical-mapping/" target="_blank" rel="noopener noreferrer" class="text-cyan-500 hover:underline">pedrojin.github.io/progressive-lens-optical-mapping</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 토스트 알림창 (alert 미사용) -->
+  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-navy-800 text-white text-sm font-semibold border border-cyan-500/50 shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span>바로가기 주소가 클립보드에 복사되었습니다.</span>
+  </div>
+
+  <script>
+    // 히어로 섹션 광학 맵 토글 (비점수차 왜곡 맵 <-> 등가구면 도수 맵)
+    function switchHeroMap(mode) {
+      const btnDist = document.getElementById('btn-map-distortion');
+      const btnPow = document.getElementById('btn-map-power');
+      const stdCircle = document.querySelector('#svg-lens-standard circle');
+      const cstCircle = document.querySelector('#svg-lens-custom circle');
+      const stdLabel = document.getElementById('label-std-metric');
+      const cstLabel = document.getElementById('label-cst-metric');
+
+      if (mode === 'distortion') {
+        btnDist.className = 'px-2.5 py-1.5 rounded-lg font-bold bg-cyan-500 text-navy-950 transition-all cursor-pointer';
+        btnPow.className = 'px-2.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition-all cursor-pointer';
+        stdCircle.setAttribute('fill', 'url(#stdDistortion)');
+        cstCircle.setAttribute('fill', 'url(#cstDistortion)');
+        stdLabel.textContent = '주변부 왜곡 넓음 · 시야폭 좁음';
+        stdLabel.className = 'mt-2 text-xs font-semibold text-rose-400';
+        cstLabel.textContent = '청정 시야폭 +34% 확장';
+        cstLabel.className = 'mt-2 text-xs font-bold text-emerald-400';
+      } else {
+        btnPow.className = 'px-2.5 py-1.5 rounded-lg font-bold bg-emerald-400 text-navy-950 transition-all cursor-pointer';
+        btnDist.className = 'px-2.5 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white transition-all cursor-pointer';
+        stdCircle.setAttribute('fill', 'url(#stdPower)');
+        cstCircle.setAttribute('fill', 'url(#cstPower)');
+        stdLabel.textContent = '중간·근용 도수 변화 급격 (dP/dy 높음)';
+        stdLabel.className = 'mt-2 text-xs font-semibold text-amber-300';
+        cstLabel.textContent = '원·중·근 시선 전환 부드러움';
+        cstLabel.className = 'mt-2 text-xs font-bold text-cyan-300';
+      }
+    }
+
+    // 4대 고객 유형별 실전 상담 데이터
+    const personas = [
+      {
+        menu: '맞춤 처방 진단 · 광학 맵 1:1 비교 분석실',
+        title: '누진 처음 착용자 — 초기 적응 불안 해소',
+        metrics: [
+          '<strong>적응 용이성 점수</strong> 및 주변부 비점수차 붉은 영역 면적 비교',
+          '주 시선 경로(PD → PN) 도수 기울기(dP/dy) 완만도 확인',
+          '가상 피팅 시뮬레이션으로 프레임 세로폭(B 높이) 적합성 사전 검증'
+        ],
+        quote: '"누진렌즈는 겉으로 보기엔 다 똑같아 보이지만, 렌즈 안쪽 설계에 따라 어지럼증 차이가 큽니다. 화면 오른쪽 개인맞춤형 설계를 보시면 주변부 왜곡을 나타내는 붉은 영역이 완만하게 퍼져 있어, 고개를 돌릴 때 느껴지는 울렁임이 적고 처음 쓰셔도 며칠 만에 편안하게 적응하실 수 있습니다."',
+        tip: '💡 상담 팁: 가상 피팅 화면에서 세로폭이 너무 좁은 테를 피하도록 함께 안내하세요.'
+      },
+      {
+        menu: '기존 안경 측정 (/?tab=measure) · 가상 피팅 시뮬레이션',
+        title: '기존 부적응 재구매자 — 불편 원인 입증 및 교체 설득',
+        metrics: [
+          '<strong>24×24 비점수차 왜곡 히트맵</strong> 및 좌우 비대칭 스트레스 지수',
+          '안경테 림 압박(조제 스트레스) 및 PD·프레임 보정 광학 중심(OC) 편위량',
+          '기존 렌즈 각인 판독 후 상위 설계 대비 청정 시야폭 개선치(%) 대조'
+        ],
+        quote: '"기존 안경이 불편했던 이유는 단순히 도수 변화 때문만이 아니라, 렌즈 주변부의 넓은 왜곡 수차와 테가 렌즈를 누르는 조제 스트레스 때문입니다. 새로 추천드린 설계는 문제 구간의 왜곡 면적을 대폭 줄이고 정확한 피팅 중심을 맞춰 편안한 시야폭이 훨씬 넓어집니다."',
+        tip: '💡 상담 팁: 누진마크 검색으로 기존 렌즈의 설계 타입(하드·소프트)을 먼저 확인해 대조하세요.'
+      },
+      {
+        menu: '맞춤 처방 진단 · 광학 맵 1:1 비교 (주·야간 운전 분석)',
+        title: '야간 운전자 — 동공 산대 빛 번짐 억제 및 시야 유지',
+        metrics: [
+          '<strong>주간(3.0mm) vs 야간(5.8mm 산대)</strong> 유효 운전 시야각 비교 곡선',
+          '전조등 빛 번짐(헤일로) 지수 및 좌우 20°~30° 사이드미러 구간 수차 증폭량',
+          '제르니케 고위수차(RMS, 구면수차) 억제 성능 점수'
+        ],
+        quote: '"밤이 되면 빛을 받아들이기 위해 동공이 5.8mm 가까이 커지면서 렌즈 주변부의 미세한 수차까지 한꺼번에 들어옵니다. 파면 수차 제어 설계가 적용된 렌즈는 야간에도 유효 운전 시야각 유지율이 높고, 맞은편 차량 전조등의 빛 번짐을 효과적으로 줄여줍니다."',
+        tip: '💡 상담 팁: 시선 각도(-40°~+40°) 그래프에서 사이드미러 확인 구간의 차이를 짚어주세요.'
+      },
+      {
+        menu: '렌즈 카탈로그 (실내 오피스 필터) · 광학 맵 1:1 비교',
+        title: '사무직·실내 집중형 — 중·근용 시야 확장 및 투페어 제안',
+        metrics: [
+          '<strong>중간·근용부 청정 시야폭(mm)</strong> 및 등가구면 도수 맵(Power Map) 분포',
+          '권장 누진대 길이(10~15mm) 및 모니터·서류 작업 거리별 시선 편의성',
+          '일반 외출용 누진 설계 vs 실내 오피스 전용 설계 시야폭 직접 비교'
+        ],
+        quote: '"일반 누진렌즈보다 모니터와 서류가 놓인 중간·근용부 청정 시야폭이 훨씬 넓게 열려 있습니다. 컴퓨터 화면을 볼 때 고개를 들거나 좌우로 흔들 필요가 없어 장시간 업무에도 목과 어깨 결림 없이 편안하게 집중하실 수 있습니다."',
+        tip: '💡 상담 팁: 외출·운전용 안경과 실내 업무용 안경의 도수 맵 차이를 나란히 비교해 보세요.'
+      }
+    ];
+
+    function selectPersona(index) {
+      const data = personas[index];
+      document.querySelectorAll('.persona-tab').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'persona-tab p-3.5 sm:p-4 rounded-2xl text-left border-2 border-cyan-500 bg-navy-900 text-white shadow-md transition-all cursor-pointer';
+          btn.children[0].className = 'text-xs font-bold text-cyan-400';
+          btn.children[2].className = 'text-[11px] text-slate-300 mt-1';
+        } else {
+          btn.className = 'persona-tab p-3.5 sm:p-4 rounded-2xl text-left border border-slate-200 bg-white text-slate-800 hover:border-cyan-400 transition-all cursor-pointer';
+          btn.children[0].className = 'text-xs font-bold text-slate-400';
+          btn.children[2].className = 'text-[11px] text-slate-500 mt-1';
+        }
+      });
+
+      document.getElementById('p-menu').textContent = data.menu;
+      document.getElementById('p-title').textContent = data.title;
+      document.getElementById('p-quote').textContent = data.quote;
+      document.getElementById('p-tip').textContent = data.tip;
+
+      const metricsEl = document.getElementById('p-metrics');
+      metricsEl.innerHTML = data.metrics.map(item => `
+        <li class="flex items-start gap-2">
+          <span class="text-emerald-500 font-bold">✓</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+    }
+
+    // 바로가기 URL 클립보드 복사 (execCommand 사용)
+    function copyPlatformUrl() {
+      const url = 'https://pedrojin.github.io/progressive-lens-optical-mapping/';
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('toast-msg');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
