@@ -1,5 +1,5 @@
-const C='modni-progressive-shortcut-v2';
-const F=['./','./index.html','./style.css','./manifest.webmanifest','./assets/progressive-lens-mascot.png','./assets/progressive-lens-mascot.svg'];
+const C='modni-progressive-shortcut-v3';
+const F=['./','./index.html','./style.css','./manifest.webmanifest','./assets/progressive-lens-mascot.png'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(C).then(c=>c.addAll(F)));
